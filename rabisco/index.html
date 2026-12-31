@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Rabisco sem fio</title>
+<meta name="claude:search" content="Telefone sem fio desenhado, em português: cada pessoa desenha uma palavra, passa o celular, a próxima adivinha e a seguinte desenha o palpite. Cada celular vira um caderno que circula pela mesa, com entrada por QR Code, ou joga-se com um celular só. No fim, o caderno mostra a confusão página por página. Visual vermelho com copinhos ligados por barbante.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Mali:wght@500;700&display=swap">
+<style>
+:root{--ink:#1c1a26;--bg:#ee4b3a;--ceu:#bdebff;--sol:#ffd84a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{color-scheme:light;margin:0;background:var(--bg);color:#fff;font:500 17px/1.4 Mali,cursive,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body.p{background:#1f5fae}
+h1,h2,.d{font-family:"Titan One",Impact,sans-serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance;overflow-wrap:anywhere}h1{font-size:40px}h2{font-size:26px}h3{font-size:18px;font-weight:700;margin:0}p{margin:0}
+#app{max-width:560px;min-height:100%;margin:auto;padding:10px 16px 20px;display:flex;flex-direction:column;gap:13px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:3px solid var(--ink);border-radius:16px;min-height:48px;padding:6px 14px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active:enabled{transform:translateY(2px)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.k,[aria-pressed=true]{background:var(--sol)}.big{min-height:62px;width:100%;font-size:20px}
+.link{background:none;border:0;color:inherit;min-height:44px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.top{display:flex;justify-content:space-between;align-items:center;margin-inline:-8px;gap:6px}
+.hero{margin:-10px -16px 0;background:var(--ceu);color:var(--ink);text-align:center;padding-top:20px;overflow:hidden}.hero p{padding:2px 20px 0}.hero svg{display:block;width:100%;height:auto;margin-bottom:-2px}.hero{margin-bottom:-2px}
+ul,ol{list-style:none;margin:0;padding:0}.modes{display:grid;gap:9px}.modes button{text-align:left;padding:10px 14px}.modes small{display:block;font-weight:500;font-size:15px;line-height:1.35}
+.names li{display:flex;gap:8px;margin-bottom:8px;align-items:center}.names b{width:26px;text-align:center}.names button{width:48px;flex:none;padding:0;font-size:20px}
+input,textarea{width:100%;min-height:52px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);padding:0 14px}input::placeholder{color:#6b6878}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:6px 4px}
+.folha{background:#fff;color:var(--ink);border:3.5px solid var(--ink);border-radius:10px 18px 12px 16px;overflow:hidden}
+.txt{padding:26px 18px;text-align:center;display:grid;gap:4px;align-content:center;min-height:140px;background:#fff repeating-linear-gradient(#fff 0 32px,#cfe6f5 32px 34px)}.txt .d{font-size:30px}.txt p{font-size:16px}
+.des{display:block;width:100%;height:auto;background:#fff;aspect-ratio:1}
+#area{width:min(100%,max(250px,calc(100vh - 345px)));margin:0 auto}#area .des{touch-action:none;cursor:crosshair}
+.tin{display:flex;justify-content:center;gap:7px}.tin button{width:42px;height:44px;min-height:44px;border-radius:50%;padding:0;flex:none;border-color:#fff}.tin [aria-pressed=true]{outline:4px solid var(--sol);outline-offset:1px}
+.fer{display:flex;gap:7px;justify-content:center}.fer button{padding:4px 7px;min-height:44px;font-size:15px;flex:none}.fer{gap:5px}
+.cen{margin:auto;display:grid;gap:12px;justify-items:center;text-align:center}.cen .d{font-size:40px}.cen svg{width:min(210px,54vw);height:auto}
+.foot{margin-top:auto;display:grid;gap:9px}.mid{text-align:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.car{display:grid;gap:9px}.car button{min-height:58px;font-size:20px}
+.rel{font:400 28px/1 "Titan One",sans-serif;padding-right:8px}
+.qr{background:#fff;border:3.5px solid var(--ink);border-radius:16px;padding:12px;width:min(260px,70vw);margin:auto}.qr svg{display:block;width:100%;height:auto}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pick button{min-height:56px;overflow-wrap:anywhere}
+.alb{display:grid;gap:14px}.alb li>p{margin-bottom:5px}.alb .folha{max-width:360px;margin:auto}.alb button{margin-top:7px;width:100%}
+.pts li{display:grid;grid-template-columns:minmax(0,1fr) 48px 44px 48px;gap:8px;align-items:center;text-align:center;padding:6px 0;border-top:2px solid #ffffff55}.pts li:first-child{border:0}.pts b:first-child{text-align:left;overflow-wrap:anywhere}.pts button{padding:0;font-size:22px}.pts .n{font:400 28px "Titan One",sans-serif}
+dialog{border:3.5px solid var(--ink);border-radius:20px;background:#fff;color:var(--ink);padding:20px;width:min(480px,calc(100vw - 32px));max-height:88vh;overflow:auto}dialog::backdrop{background:#1c1a26cc}dialog h2,dialog p,dialog textarea{margin-bottom:12px}
+</style></head><body><main id="app"></main><dialog id="dlg"></dialog>
+<script src="../turma.js"></script><script src="../herois/qrcode.js"></script><script src="palavras.js"></script><script src="jogo.js"></script></body></html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>É top?</title>
+<meta name="claude:search" content="Jogo de festa em português para jogar em grupo com um só celular. O narrador lê uma categoria, cada pessoa diz um item que acha estar no Top 10 e os outros podem contestar com “Não é top!”. O app guarda a lista, os corações e as cartas de cada um. Visual laranja com monstrinhos coloridos. Também: jogo de listas, ranking, trivia, party game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@500;800&display=swap">
+<style>
+:root{--ink:#2b1026;--or:#ff8a1f;--tq:#00b8b0;--red:#c8143c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{color-scheme:light;margin:0;background:var(--or);color:var(--ink);font:500 16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.d{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:52px}h2{font-size:27px}h3{font-size:18px;font-weight:800;margin:0}p{margin:0}
+#app{max-width:520px;min-height:100%;margin:auto;padding:12px 16px 20px;display:flex;flex-direction:column;gap:14px}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:12px;min-height:48px;padding:8px 14px;background:#ffc27a;cursor:pointer;font-weight:800;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active:enabled{transform:translateY(2px)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.p{background:var(--ink);color:#fff}.t{background:var(--tq);color:var(--ink)}.r{background:var(--red);color:#fff}
+.big{font:400 19px/1.15 "Bowlby One",Impact,sans-serif;min-height:60px;width:100%}
+.link{background:none;min-height:44px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-inline:-8px}
+.hero{background:#ffd23d;margin:-12px -16px 0;padding-top:24px;text-align:center;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto;margin-top:8px}
+.paper{background:#fff;border-radius:16px;padding:18px 16px}
+.paper h2{font-size:25px}.paper p{margin-top:6px}
+ul,ol{list-style:none;margin:0;padding:0}
+.names li{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.names svg{width:42px;height:46px;flex:none}
+input[type=text]{width:100%;font-size:17px;min-height:50px;border:0;border-radius:12px;background:#fff;padding:0 14px}
+input::placeholder{color:#75606f}
+.names button{width:46px;padding:0;font-size:20px;flex:none}
+.opt{display:grid;grid-template-columns:1fr 52px;gap:2px 12px;align-items:center;padding:12px 0;border-top:2px solid #e06f08;cursor:pointer}
+.opt small{font-size:14px;grid-column:1}
+.opt input{appearance:none;width:52px;height:30px;border-radius:15px;background:#a34c00;grid-column:2;grid-row:1/3;margin:0;cursor:pointer;position:relative}
+.opt input::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;left:3px;top:3px}
+.opt input:checked{background:var(--ink)}.opt input:checked::after{left:25px;background:#ffd23d}
+.seg{display:flex;gap:8px}.seg button{flex:1}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px}
+.who li{text-align:center;padding:6px 2px;border-radius:12px;font-size:13px;line-height:1.25}
+.who li b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who svg.m{width:40px;height:44px}.who .on{background:#ffd23d}.who .off svg.m{opacity:.35}
+.h{display:flex;justify-content:center;gap:1px;height:13px}.h svg{width:12px;height:12px}
+.said{display:flex;gap:10px;align-items:center;background:#ffd23d;border-radius:16px;padding:12px}
+.said>div{flex:1}.said .d{font-size:22px}.said button{flex:none;width:118px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}.chips span{background:#ffc27a;border-radius:8px;padding:3px 9px;overflow-wrap:anywhere}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}.act>.w{grid-template-columns:none}
+.now{display:flex;gap:12px;align-items:center}.now svg{width:62px;height:68px;flex:none}
+.foot{margin-top:auto;display:grid;gap:10px;padding-top:8px}
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pick button{display:flex;align-items:center;gap:8px;min-height:72px;text-align:left;overflow-wrap:anywhere}.pick svg{width:44px;height:48px;flex:none}
+.list li{display:flex;gap:10px;padding:7px 0;border-top:1px solid #e3d8e0;align-items:baseline}.list li:first-child{border:0}
+.list .n{font:400 17px "Bowlby One",Impact,sans-serif;width:30px;flex:none;text-align:right}.list small{margin-left:auto;font-size:14px;text-align:right}
+.list .hit{background:#ffd23d;margin-inline:-16px;padding-inline:16px}
+.toast{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-weight:800}
+.mid{text-align:center}.mid>svg{width:150px;height:165px}.mid .d{font-size:clamp(34px,12vw,56px)}
+.sc li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:2px solid #e06f08}.sc svg.m{width:40px;height:44px}.sc span{flex:1;font-weight:800;overflow-wrap:anywhere}.sc .h{justify-content:flex-end}
+dialog{border:0;border-radius:20px;background:#ffd23d;color:var(--ink);padding:20px;width:min(480px,calc(100vw - 32px));max-height:85vh;overflow:auto}
+dialog::backdrop{background:#2b1026cc}dialog h2{margin-bottom:12px}dialog p{margin-bottom:12px}
+dialog .rules{list-style:decimal;padding-left:22px;margin-bottom:14px}.rules li{margin-bottom:6px}
+</style></head><body><main id="app"></main><dialog id="dlg"></dialog>
+<script src="../../turma.js"></script>
+<script src="listas.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(os?|as?) (?=.)/,'');
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const COL=[['#e8325a','#b01840'],['#1fb5ad','#0f8480'],['#7a4be0','#5630ad'],['#3f8cff','#2464c4'],['#ff6fb1','#d1437f'],['#58b947','#388a2b'],['#fff3df','#dcc49f'],['#8b5a3c','#633b24'],['#4a4e69','#30334a'],['#ffb000','#cf8300']];
+const BODY=['M20 104V52C20 24 36 12 50 12s30 12 30 40v52z','M12 104C8 60 22 24 50 24s42 36 38 80z','M16 104V34q0-14 14-14h40q14 0 14 14v70z'];
+const TOP=['<path fill="C" d="M30 24 20 2l20 12zM70 24 80 2 60 14z"/>','<path stroke="C" stroke-width="5" d="M50 26V8"/><circle cx="50" cy="8" r="7" fill="C"/>','<path fill="C" d="M26 26 32 6l10 13 8-15 8 15 10-13 6 20z"/>'];
+const body=(i,sad)=>{const[c,s]=COL[i%10],one=i%4===1;return TOP[(i+(i/3|0))%3].replace(/C/g,s)+`<path fill="${c}" d="${BODY[i%3]}"/><path fill="${s}" opacity=".55" d="${['M80 104V52c0-14-4-24-10-31 2 40-10 66-50 76v7z','M88 104c2-26-2-49-12-64 0 30-20 52-64 60v4z','M84 104V34q0-8-5-11c0 40-20 66-63 74v7z'][i%3]}"/>`+
+(one?`<circle cx="50" cy="50" r="15" fill="#fff"/><circle cx="52" cy="${sad?55:51}" r="7" fill="#2b1026"/>`:`<circle cx="38" cy="50" r="10" fill="#fff"/><circle cx="62" cy="50" r="10" fill="#fff"/><circle cx="40" cy="${sad?54:51}" r="5" fill="#2b1026"/><circle cx="64" cy="${sad?54:51}" r="5" fill="#2b1026"/>`)+
+(sad?'<path fill="none" stroke="#2b1026" stroke-width="5" stroke-linecap="round" d="M38 82q12-12 24 0"/>':'<path fill="#2b1026" d="M34 72h32c-1 20-31 20-32 0z"/><path fill="#fff" d="M40 72h8v6h-8z"/>')};
+const mon=(i,sad)=>`<svg class="m" viewBox="0 0 100 106" aria-hidden="true">${body(i,sad)}</svg>`;
+const hearts=(n,m)=>`<span class="h" role="img" aria-label="${pl(n,'coração','corações')}">${Array.from({length:m},(_,k)=>`<svg viewBox="0 0 24 22"><path fill="${k<n?'#c8143c':'none'}" stroke="#2b1026" stroke-width="2" d="M12 20C4 14 2 10 2 7a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z"/></svg>`).join('')}</span>`;
+
+const KEY='etop1';
+let S={v:'setup',names:['','',''],opt:{n:4,joga:false},used:[],g:null},H=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mark=()=>{H.push(JSON.stringify(S));if(H.length>80)H.shift()};
+const C=()=>LISTAS[S.g.card],P=i=>S.g.p[i],nm=i=>esc(P(i).n);
+const alive=()=>S.g.p.map((_,i)=>i).filter(i=>P(i).h>0);
+const inRound=()=>alive().filter(i=>!S.g.out.includes(i));
+const after=(i,ok)=>{const n=S.g.p.length;for(let k=1;k<=n;k++)if(ok.includes((i+k)%n))return(i+k)%n};
+const find=t=>{const x=norm(t);return x?C().i.findIndex(a=>a.some(s=>norm(s)===x)):-1};
+
+function draw(){let f=LISTAS.map((_,i)=>i).filter(i=>!S.used.includes(i));if(!f.length){S.used=[];f=LISTAS.map((_,i)=>i)}const c=f[Math.floor(Math.random()*f.length)];S.used.push(c);return c}
+function newRound(t){Object.assign(S.g,{card:draw(),turn:t,out:[],said:[],last:null,inp:'',msg:'',ch:null,res:null});S.v='play'}
+function newGame(){S.g={p:S.names.map(n=>({n,h:S.opt.n,c:0})),round:1,win:null};newRound(0)}
+function checkWin(){const a=alive(),w=S.g.p.findIndex(p=>p.c>=S.opt.n);if(w>=0)S.g.win=w;else if(a.length===1)S.g.win=a[0]}
+function endRound(w,why){P(w).c++;S.g.res={w,why};checkWin();S.v='res'}
+function step(from){const r=inRound();if(r.length===1)return endRound(r[0],'Só '+P(r[0]).n+' continuou na rodada.');S.g.turn=after(from,r);S.v='play'}
+function answer(){
+  const g=S.g,t=g.inp.trim(),x=norm(t);
+  if(x&&g.said.some(s=>norm(s.t)===x||(!S.opt.joga&&find(t)>=0&&find(s.t)===find(t))))return info('Já foi dita',`<p>“${esc(t)}” já apareceu nesta rodada. Peça outra resposta para ${nm(g.turn)}.</p>`);
+  mark();g.last={by:g.turn,t:t||'Resposta '+(g.said.length+1),blank:!t};g.said.push({...g.last});g.inp='';g.msg='';step(g.turn)
+}
+function judge(on){
+  mark();const g=S.g,l=g.last,c=g.ch;
+  if(on){g.said.at(-1).ok=true;P(c).h--;g.out.push(c);g.last=null;g.ch=null;checkWin();
+    if(g.win!=null){g.res={w:g.win,why:`“${l.t}” está na lista. ${P(c).n} perdeu o último coração.`};S.v='res';return}
+    g.msg=`“${l.t}” é top! ${P(c).n} perde um coração e ${P(c).h?'sai da rodada':'está fora do jogo'}.`;step(l.by)}
+  else{P(l.by).h--;g.said.at(-1).ok=false;endRound(c,`“${l.t}” não está na lista. ${P(l.by).n} perde um coração${P(l.by).h?'':' e está fora do jogo'}.`)}
+}
+const A={
+  add(){S.names.push('');render();$('#n'+(S.names.length-1)).focus();return 1},
+  del(i){S.names.splice(i,1)},
+  up(i){const n=S.names;[n[i-1],n[i]]=[n[i],n[i-1]]},
+  len(n){S.opt.n=n},
+  start(){const n=S.names.map(x=>x.trim()).filter(Boolean);if(n.length<2)return info('Faltam jogadores','<p>Escreva o nome de pelo menos duas pessoas. Com três ou mais fica melhor.</p>');mark();S.names=n;turma.guardar(n);newGame()},
+  rules(){return info('Como jogar',`<ol class="rules"><li>O narrador lê a categoria em voz alta.</li><li>Na sua vez, diga um item que você acha que está no Top 10, ou passe. Quem passa sai da rodada.</li><li>Quem não passou pode contestar a última resposta: “Não é top!”. Vale o primeiro a falar.</li><li>Se a resposta está na lista, quem contestou perde um coração e sai da rodada, que continua.</li><li>Se não está, quem respondeu perde um coração e quem contestou ganha a carta. A rodada acaba.</li><li>Se só uma pessoa não passar, ela ganha a carta.</li><li>Quem ficar sem corações está fora do jogo. Vence quem juntar as cartas primeiro ou sobrar sozinho.</li></ol><p>Sejam tolerantes: se a resposta for quase igual, vale. Na dúvida, a mesa decide.</p>`)},
+  answer(){return answer()},
+  pass(){mark();S.g.out.push(S.g.turn);S.g.msg='';S.g.inp='';step(S.g.turn)},
+  no(){mark();S.v='who'},
+  who(i){mark();S.g.ch=i;S.v=S.opt.joga?'gate':'judge'},
+  open(){mark();S.v='judge'},
+  cancel(){mark();S.g.ch=null;S.v='play'},
+  on(){judge(true)},off(){judge(false)},
+  peek(){return info(esc(C().t),list(false))},
+  swap(){mark();const t=S.g.turn;newRound(t)},
+  next(){mark();const g=S.g;if(g.win!=null)S.v='end';else{const w=g.res.w;g.round++;newRound(after(w,alive()))}},
+  undo(){if(H.length)S=JSON.parse(H.pop())},
+  again(){mark();newGame()},
+  setup(){mark();S.v='setup';S.g=null},
+  quit(){dlg.innerHTML='<h2>Encerrar a partida?</h2><p>O placar será apagado. Os nomes continuam salvos.</p><div class="act"><button data-a="close">Continuar</button><button class="r" data-a="yes">Encerrar</button></div>';dlg.showModal();return 1},
+  yes(){dlg.close();A.setup()},close(){dlg.close();return 1}
+};
+const info=(t,h)=>{dlg.innerHTML=`<h2>${t}</h2>${h}<button class="p big" data-a="close">Fechar</button>`;dlg.showModal();dlg.scrollTop=0;return 1};
+const b=(a,t,c='',x='')=>`<button id="b-${a}" data-a="${a}" class="${c}" ${x}>${t}</button>`;
+const head=()=>`<div class="top">${b('undo','Desfazer','link',H.length?'':'disabled')}<span>Rodada ${S.g.round}</span><span>${b('rules','Regras','link')}${b('quit','Sair','link')}</span></div>`;
+const card=()=>`<section class="paper"><h2>${esc(C().t)}</h2><p>${esc(C().s)}</p></section>`;
+const strip=()=>`<ul class="who">${S.g.p.map((p,i)=>{const o=p.h<1||S.g.out.includes(i);return`<li class="${o?'off':S.v==='play'&&S.g.turn===i?'on':''}">${mon(i,o)}<b>${esc(p.n)}</b>${p.h?hearts(p.h,S.opt.n):'fora'}${p.h?`<span>${o&&S.v==='play'?'passou':pl(p.c,'carta','cartas')}</span>`:''}</li>`}).join('')}</ul>`;
+function list(hl){const g=S.g,k=hl&&g.last?find(g.last.t):-1;return`<ol class="list paper">${C().i.map((a,i)=>{const s=g.said.find(s=>find(s.t)===i);return`<li class="${i===k?'hit':''}"><span class="n">${i+1}</span><span>${esc(a[0])}</span>${s?`<small>${esc(P(s.by).n)} disse</small>`:''}</li>`}).join('')}</ol>`}
+const V={
+setup:()=>`<div class="hero"><h1>É top?</h1><p>O jogo de adivinhar o Top 10</p><svg viewBox="0 0 400 190" aria-hidden="true"><path fill="#ffbe1a" d="M200 190 0 60V0h60zM200 190 130 0h140zM200 190 340 0h60v60z"/><g transform="translate(145 2) scale(1.1)">${body(0)}</g><g transform="translate(38 44)">${body(1)}</g><g transform="translate(264 62)">${body(2)}</g><path fill="#2b1026" d="M20 150h120v40H20zM140 118h120v72H140zM260 168h120v22H260z"/><path fill="#5a2a50" d="M20 150h120v7H20zM140 118h120v7H140zM260 168h120v7H260z"/><g fill="#ffd23d" font-family="Bowlby One,Impact,sans-serif" text-anchor="middle"><text x="200" y="174" font-size="42">1</text><text x="80" y="185" font-size="25">2</text></g></svg></div>
+<h2>Quem vai jogar?</h2><p>Na ordem em que estão sentados, começando pelo mais novo.</p>
+<ul class="names">${S.names.map((n,i)=>`<li>${mon(i)}<input type="text" id="n${i}" data-n="${i}" value="${esc(n)}" placeholder="Jogador ${i+1}" aria-label="Nome do jogador ${i+1}" maxlength="18" autocomplete="off">${i?`<button data-a="up" data-i="${i}" aria-label="Subir jogador ${i+1}">↑</button>`:''}${S.names.length>2?`<button data-a="del" data-i="${i}" aria-label="Remover jogador ${i+1}">×</button>`:''}</li>`).join('')}</ul>
+${S.names.length<10?b('add','Adicionar jogador'):''}${b('start','Começar a partida','p big')}
+<h3>Duração</h3><div class="seg">${[[3,'Curta'],[4,'Normal']].map(([n,t])=>`<button data-a="len" data-i="${n}" aria-pressed="${S.opt.n===n}">${t}: ${n} corações e ${n} cartas</button>`).join('')}</div>
+<label class="opt"><b>O narrador também joga</b><small>Esconde a lista dele. Na contestação, o celular passa para quem contestou.</small><input type="checkbox" id="o-joga" ${S.opt.joga?'checked':''}></label>${b('rules','Como jogar','link')}`,
+play(){const g=S.g,l=g.last,can=l&&inRound().some(i=>i!==l.by);return`${head()}${card()}${strip()}${g.msg?`<p class="toast" role="status">${esc(g.msg)}</p>`:''}
+${l?`<div class="said"><div>${nm(l.by)} disse<div class="d">${esc(l.t)}</div></div>${b('no','Não é top!','r big',can?'':'disabled')}</div>`:''}
+<div class="foot"><div class="now">${mon(g.turn)}<div>Vez de<div class="d" style="font-size:25px">${nm(g.turn)}</div></div></div>
+<input type="text" id="inp" value="${esc(g.inp)}" placeholder="O que ${nm(g.turn)} disse?" aria-label="Resposta" maxlength="50" autocomplete="off" enterkeyhint="done">
+<div class="act">${b('answer','É top!','t big')}${b('pass','Passou','p big')}</div>
+${g.said.length?`<div class="chips"><b>Já ditas:</b>${g.said.map(s=>`<span>${esc(s.t)}</span>`).join('')}</div>`:''}
+<div class="top" style="justify-content:center">${S.opt.joga?'':b('peek','Ver o Top 10','link')}${g.said.length||g.out.length?'':b('swap','Trocar categoria','link')}</div></div>`},
+who(){const g=S.g;return`${head()}<h2>Quem disse “Não é top!” primeiro?</h2><p>${nm(g.last.by)} respondeu “${esc(g.last.t)}”.</p><div class="pick">${inRound().filter(i=>i!==g.last.by).map(i=>`<button data-a="who" data-i="${i}">${mon(i)}${nm(i)}</button>`).join('')}</div><div class="foot">${b('cancel','Ninguém contestou','link')}</div>`},
+gate(){const g=S.g;return`${head()}<div class="mid">${mon(g.ch)}<p>Passe o celular para</p><div class="d">${nm(g.ch)}</div></div><p class="mid">Só quem contestou pode ver a lista. Os outros, olhos fechados!</p><div class="foot">${b('open','Ver o Top 10','p big')}</div>`},
+judge(){const g=S.g,k=find(g.last.t);return`${head()}<h2>“${esc(g.last.t)}” está na lista?</h2><p>${g.last.blank?`Confira o que ${nm(g.last.by)} disse.`:k>=0?`Encontrei: é o item ${k+1}.`:'Não encontrei essas palavras. Confira se não está escrito de outro jeito.'}</p>${list(true)}<div class="foot"><div class="act">${b('on','Está na lista','t big')}${b('off','Não está','r big')}</div></div>`},
+res(){const g=S.g,r=g.res;return`${head()}<div class="mid">${mon(r.w)}<div class="d" style="font-size:30px">${g.win!=null&&P(r.w).c<S.opt.n?`${nm(r.w)} sobrou no jogo!`:`${nm(r.w)} ganhou a carta!`}</div></div><p class="mid">${esc(r.why)}</p>${strip()}<h3>${esc(C().t)}</h3>${list(false)}<div class="foot">${b('next',g.win!=null?'Ver o campeão':'Próxima rodada','p big')}</div>`},
+end(){const g=S.g,w=g.win,o=g.p.map((_,i)=>i).sort((x,y)=>(y===w)-(x===w)||P(y).c-P(x).c||P(y).h-P(x).h);return`<div class="top">${b('undo','Desfazer','link')}<span>Fim da partida</span></div><div class="mid">${mon(w)}<p>É top mesmo:</p><div class="d">${nm(w)}</div><p>${P(w).c>=S.opt.n?`Juntou ${S.opt.n} cartas primeiro.`:'Foi quem sobrou no jogo.'}</p></div><ul class="sc">${o.map(i=>`<li>${mon(i,i!==w)}<span>${nm(i)}</span><div>${pl(P(i).c,'carta','cartas')}${hearts(P(i).h,S.opt.n)}</div></li>`).join('')}</ul><div class="foot">${b('again','Jogar de novo','p big')}${b('setup','Mudar jogadores ou duração')}</div>`}
+};
+let lastV='';
+function render(){const f=document.activeElement?.id;app.innerHTML=V[S.v]();const k=S.v+(S.g?.round||'');if(k!==lastV){scrollTo(0,0);lastV=k}else if(f&&f!=='inp')document.getElementById(f)?.focus({preventScroll:true});save()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;if(A[t.dataset.a](t.dataset.i!=null?+t.dataset.i:undefined)!==1)render()});
+app.addEventListener('input',e=>{const t=e.target;if(t.dataset.n!=null)S.names[t.dataset.n]=t.value;if(t.id==='inp')S.g.inp=t.value;if(t.id==='o-joga')S.opt.joga=t.checked;save()});
+app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;
+ if(t.id==='inp'){e.preventDefault();if(t.value.trim()){if(answer()!==1)render()}else t.blur()}
+ else if(t.dataset.n!=null){const i=+t.dataset.n+1;if(i<S.names.length)$('#n'+i).focus();else if(t.value.trim()&&i<10)A.add()}});
+const hot=window.claude?.hot;
+const boot=d=>{let s=d?.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&V[s.v]&&(s.v==='setup'||s.g))S=s;if(d?.H)H=d.H;turma.aplicar(S,10);render()};
+hot?.snapshot?.(()=>({S,H}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>

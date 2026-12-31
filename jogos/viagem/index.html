@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Pé na estrada</title>
+<meta name="claude:search" content="Jogo de viagem em português para jogar no carro, só com a voz. Um passageiro segura o celular e lê cartas rápidas: diga 3 coisas em 10 segundos, quem sou eu, corrente de palavras, achei na janela, verdade ou mito e quem é mais provável. Os pontos são quilômetros e cada jogador avança com seu carrinho. Visual escuro de estrada ao anoitecer. Também: road trip game, jogo para o carro.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Mulish:wght@600;800&display=swap">
+<style>
+:root{--bg:#0f2f2a;--p:#1c4a42;--ink:#f6f1e4;--pe:#ffb08a;--dk:#0a1f1c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.42 Mulish,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.d{font-family:"Racing Sans One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:50px}h2{font-size:29px}h3{font-size:18px;font-weight:800;margin:0}p{margin:0}
+#app{max-width:540px;min-height:100%;margin:auto;padding:10px 16px 20px;display:flex;flex-direction:column;gap:14px}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:14px;min-height:50px;padding:8px 14px;background:var(--p);cursor:pointer;font-weight:800;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active:enabled{transform:translateY(2px)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.k{background:var(--pe);color:var(--dk)}.big{min-height:68px;width:100%;font-size:21px}
+.link{background:none;min-height:44px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-inline:-8px}
+.hero{margin:-10px -16px 0;position:relative}.hero svg{display:block;width:100%;height:auto}.hero h1{position:absolute;left:16px;top:20px;color:var(--dk)}
+ul,ol{margin:0;padding:0;list-style:none}
+.names li{display:flex;gap:8px;margin-bottom:8px}.names input{flex:1;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--ink);color:var(--dk);padding:0 14px}.names input::placeholder{color:#5d6d68}.names button{flex:none;padding:0;width:46px;font-size:20px}.names .w{width:104px;font-size:15px}
+[aria-pressed=true]{background:var(--pe);color:var(--dk)}
+.chips,.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pick button{min-height:62px;font-size:19px;overflow-wrap:anywhere}
+.seg{display:flex;gap:8px}.seg button{flex:1}
+.safe{background:var(--p);border-radius:14px;padding:12px 14px}
+.card{background:var(--ink);color:var(--dk);border-radius:20px;padding:20px 18px;display:grid;gap:10px}.card h2{font-size:31px}.card .d{font-size:35px}
+.card ol li{padding:7px 0;border-top:2px solid #cfc8b4;font-size:21px;font-weight:800;line-height:1.25}.card ol li:first-child{border:0}
+.sec{text-align:center;font-size:96px!important;line-height:1!important;font-variant-numeric:tabular-nums}
+.road{display:grid;gap:5px}.road li{display:grid;grid-template-columns:72px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:15px}.road b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.road span{text-align:right}
+.lane{height:26px;border-radius:6px;background:#071714 repeating-linear-gradient(90deg,transparent 0 12px,#5f7a73 12px 24px) center/100% 2px no-repeat;position:relative;padding-right:40px}.lane div{position:relative;height:100%}.lane svg{position:absolute;top:2px;height:22px;width:38px}
+.foot{margin-top:auto;display:grid;gap:9px}.toast{background:var(--p);border-radius:12px;padding:10px 14px}
+.mid{text-align:center}
+dialog{border:0;border-radius:20px;background:var(--ink);color:var(--dk);padding:20px;width:min(480px,calc(100vw - 32px));max-height:88vh;overflow:auto}dialog::backdrop{background:#071714d9}dialog button{color:var(--ink)}dialog .k{color:var(--dk)}dialog h2,dialog p{margin-bottom:12px}dialog li{margin-bottom:9px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style></head><body><main id="app"></main><dialog id="dlg"></dialog>
+<script src="../../turma.js"></script>
+<script src="cartas.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const K={rapido:'3 em 10 segundos',quem:'Quem sou eu?',corrente:'Corrente',janela:'Achei na janela',mito:'Verdade ou mito',provavel:'Quem é mais provável?'};
+const COL=['#ff7a59','#58c4dd','#ffd75e','#c9a0ff','#8fdc7a','#ff9ecb','#f6f1e4','#5f9bff'];
+const car=c=>`<path fill="${c}" d="M4 22c0-6 4-9 12-10l9-9c2-2 4-2 6-2h20c4 0 6 1 9 4l7 7c9 1 13 4 13 10v8H4z"/><path fill="#0a1f1c" d="m22 12 7-7h9v7zM42 5h9c2 0 4 1 5 2l5 5H42z"/><path fill="#000" opacity=".2" d="M4 24h76v6H4z"/><circle cx="20" cy="30" r="8" fill="#071714"/><circle cx="64" cy="30" r="8" fill="#071714"/><circle cx="20" cy="30" r="3.500" fill="#cfc8b4"/><circle cx="64" cy="30" r="3.500" fill="#cfc8b4"/><path fill="#fff3c0" d="M76 17h4v6h-4z"/>`;
+const csvg=(i,x='')=>`<svg viewBox="2 0 80 40" ${x} aria-hidden="true">${car(COL[i%8])}</svg>`;
+const KEY='viagem1';
+let S={v:'setup',names:['','','','',''],drv:0,kinds:Object.keys(K),goal:100,used:{},g:null},H=[];
+let end=0,run=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mark=()=>{H.push(JSON.stringify(S));if(H.length>60)H.shift()};
+const nm=i=>esc(S.names[i]);
+let ac;const beep=q=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let t=ac.currentTime+.01;for(const[f,d]of q){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}};
+const shut=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const card=()=>CARTAS[S.g.k][S.g.i];
+function draw(){
+  const g=S.g;let ks=S.kinds.filter(k=>k!==g.k);if(!ks.length)ks=S.kinds;const k=ks[Math.floor(Math.random()*ks.length)],n=CARTAS[k].length;
+  let u=S.used[k]||[];if(u.length>=n)u=[];const f=[...Array(n).keys()].filter(i=>!u.includes(i)),i=f[Math.floor(Math.random()*f.length)];
+  S.used[k]=[...u,i];Object.assign(g,{k,i,step:0,sel:[],who:g.nx});if(k==='rapido')g.nx=(g.nx+1)%S.names.length;run=false;S.v='play';
+}
+function give(list,km){
+  const g=S.g;run=false;shut();list.forEach(i=>g.km[i]+=km);g.msg=list.length?`${list.map(i=>S.names[i]).join(', ')}: +${km} km`:'Ninguém andou nesta carta.';
+  if(g.km.some(x=>x>=S.goal))S.v='end';else draw();if(list.length)beep([[660,.12],[990,.2]]);
+}
+const text=()=>{const g=S.g,c=card();return{rapido:()=>`${S.names[g.who]}, diga três ${c}. Você tem dez segundos.`,corrente:()=>`Corrente de palavras: ${c}. ${S.names[g.who]} começa.`,janela:()=>`Quem achar primeiro ${c} ganha. O motorista não joga esta.`,provavel:()=>`Quem é mais provável de ${c}?`,mito:()=>g.step?`${c[1]==='V'?'Verdade':'Mito'}. ${c[2]}`:`Verdade ou mito? ${c[0]}`,quem:()=>g.step>4?`Eu sou: ${c[0]}`:c[g.step+1]}[g.k]()};
+const A={
+  add(){S.names.push('');render();$('#n'+(S.names.length-1)).focus();return 1},
+  del(i){i=+i;S.names.splice(i,1);if(S.drv===i)S.drv=0;else if(S.drv>i)S.drv--},
+  drv(i){S.drv=+i},kind(k){if(S.kinds.includes(k)){if(S.kinds.length>1)S.kinds=S.kinds.filter(x=>x!==k)}else S.kinds.push(k)},goal(n){S.goal=+n},
+  start(){const ix=S.names.map((_,i)=>i).filter(i=>S.names[i].trim());if(ix.length<2)return info('Faltam jogadores','<p>Escreva o nome de pelo menos duas pessoas.</p>');mark();S.drv=Math.max(0,ix.indexOf(S.drv));S.names=ix.map(i=>S.names[i].trim());turma.guardar(S.names);A.again()},
+  again(){S.g={km:S.names.map(()=>0),nx:0,k:null,msg:''};draw()},
+  go(){S.g.step=1;end=Date.now()+10000;run=true},
+  yes(){mark();give([S.g.who],10)},no(){mark();give([],0)},
+  next(){mark();S.g.step++},show(){mark();S.g.step=5},rev(){mark();S.g.step=1},
+  win(i){mark();const g=S.g;i=+i;
+    if(g.k==='corrente')give(S.names.map((_,x)=>x).filter(x=>x!==i),5);
+    else if(g.k==='quem')give([i],[25,20,15,10,5][Math.min(4,g.step)]);
+    else give([i],g.k==='provavel'?5:10)},
+  sel(i){i=+i;const s=S.g.sel;S.g.sel=s.includes(i)?s.filter(x=>x!==i):[...s,i]},done(){mark();give(S.g.sel,10)},
+  skip(){mark();shut();S.g.msg='';if(S.g.k==='rapido')S.g.nx=S.g.who;draw()},
+  say(){try{shut();const u=new SpeechSynthesisUtterance(text());u.lang='pt-BR';u.rate=.95;speechSynthesis.speak(u)}catch(e){}return 1},
+  undo(){run=false;if(H.length)S=JSON.parse(H.pop())},setup(){mark();S.v='setup';S.g=null},
+  quit(){dlg.innerHTML='<h2>Encerrar a viagem?</h2><p>Os quilômetros serão apagados. Os nomes continuam salvos.</p><div class="two"><button data-a="close">Continuar</button><button class="k" data-a="bye">Encerrar</button></div>';dlg.showModal();return 1},
+  bye(){dlg.close();run=false;A.setup()},close(){dlg.close();return 1},
+  rules(){return info('Como jogar',`<p>Um passageiro segura o celular e lê as cartas em voz alta. Todos respondem falando. As respostas ficam escondidas, então quem lê também joga.</p><ul><li><b>3 em 10 segundos:</b> a pessoa da vez diz três coisas do tema. Vale 10 km.</li><li><b>Quem sou eu?</b> São cinco pistas. Quanto antes acertar, mais anda: de 25 a 5 km.</li><li><b>Corrente:</b> cada um diz uma palavra do tema, sem repetir. Quem travar perde, e os outros andam 5 km.</li><li><b>Achei na janela:</b> o primeiro a ver ganha 10 km. O motorista não joga esta.</li><li><b>Verdade ou mito:</b> todos dão sua resposta antes de revelar. Cada acerto vale 10 km.</li><li><b>Quem é mais provável?</b> Votem em voz alta. O mais votado anda 5 km, de consolação.</li></ul><p>Vence quem chegar primeiro ao destino.</p>`)}
+};
+const info=(t,h)=>{dlg.innerHTML=`<h2>${t}</h2>${h}<button class="k big" data-a="close">Fechar</button>`;dlg.showModal();dlg.scrollTop=0;return 1};
+const b=(a,t,c='',x='')=>`<button id="b-${a}" data-a="${a}" class="${c}" ${x}>${t}</button>`;
+const tog=(a,k,t,on)=>`<button data-a="${a}" data-i="${k}" aria-pressed="${on}">${t}</button>`;
+const road=()=>`<ul class="road">${S.names.map((n,i)=>`<li><b>${esc(n)}</b><div class="lane"><div>${csvg(i,`style="left:${Math.min(100,S.g.km[i]/S.goal*100)}%"`)}</div></div><span>${S.g.km[i]} km</span></li>`).join('')}</ul>`;
+const pick=(l,a='win')=>`<div class="pick">${l.map(i=>`<button data-a="${a}" data-i="${i}" ${a==='sel'?`aria-pressed="${S.g.sel.includes(i)}"`:''}>${nm(i)}</button>`).join('')}</div>`;
+const V={
+setup:()=>`<div class="hero"><svg viewBox="0 0 400 270" aria-hidden="true"><path fill="#ffb08a" d="M0 0h400v270H0z"/><path fill="#ffc9a3" d="M0 95h400v90H0z"/><circle cx="286" cy="112" r="42" fill="#fff3c0"/><path fill="#e07a5a" d="M0 150c60-50 110-30 160-6s130-50 240 0v60H0z"/><path fill="#2c6a5c" d="M0 178c70-36 140-10 210-14s120-30 190-4v110H0z"/><path fill="#1c4a42" d="M0 206c90-24 230-24 400 0v64H0z"/><path fill="#071714" d="M0 222h400v48H0z"/><path stroke="#f6f1e4" stroke-width="4" stroke-dasharray="26 20" d="M0 258h400"/><g fill="#0f2f2a"><path d="M40 214v-22l-14 4 14-20-10 3 13-22 13 22-10-3 14 20-14-4v22zM356 216v-26l-16 5 16-24-12 4 16-26 16 26-12-4 16 24-16-5v26z"/></g><path fill="#fff3c0" opacity=".35" d="m252 222 148-22v50l-148-16z"/><g transform="translate(92 168) scale(2)">${car('#ff7a59')}<path fill="#c9a0ff" d="M27-5h19v6H27z"/><path fill="#58c4dd" d="M31-11h12v6H31z"/></g></svg><h1>Pé na estrada</h1></div>
+<p class="safe"><b>Quem dirige joga só com a voz.</b> O celular fica sempre com um passageiro.</p>
+<h3>Quem está no carro?</h3><ul class="names">${S.names.map((n,i)=>`<li><input type="text" id="n${i}" data-n="${i}" value="${esc(n)}" placeholder="Jogador ${i+1}" aria-label="Nome do jogador ${i+1}" maxlength="14" autocomplete="off"><button class="w" data-a="drv" data-i="${i}" aria-label="Jogador ${i+1} é motorista" aria-pressed="${S.drv===i}">${S.drv===i?'Motorista':'Passageiro'}</button>${S.names.length>2?`<button data-a="del" data-i="${i}" aria-label="Remover jogador ${i+1}">×</button>`:''}</li>`).join('')}</ul>${S.names.length<8?b('add','Adicionar jogador'):''}
+${b('start','Pegar a estrada','k big')}
+<h3>Distância da viagem</h3><div class="seg">${[50,100,200].map(n=>tog('goal',n,n+' km',S.goal===n)).join('')}</div>
+<h3>Tipos de carta</h3><p>À noite ou com chuva, desligue “Achei na janela”.</p><div class="chips">${Object.entries(K).map(([k,t])=>tog('kind',k,t,S.kinds.includes(k))).join('')}</div>${b('rules','Como jogar','link')}`,
+play(){
+  const g=S.g,c=card(),all=S.names.map((_,i)=>i),psg=all.filter(i=>i!==S.drv);let h='',a='';
+  if(g.k==='rapido'){h=`<p>${nm(g.who)}, diga 3</p><div class="d">${esc(c)}</div>${g.step?'<div class="d sec" id="sec">10</div>':''}`;a=g.step?`<div class="two">${b('yes','Conseguiu','k big')}${b('no','Não deu','big')}</div>`:b('go','Valendo!','k big')}
+  if(g.k==='corrente'){h=`<div class="d">${esc(c)}</div><p>${nm(g.who)} começa. Cada um diz uma, sem repetir e sem travar.</p>`;a='<h3>Quem travou ou repetiu?</h3>'+pick(all)}
+  if(g.k==='janela'){h=`<p>Quem vê primeiro</p><div class="d">${esc(c)}</div><p>${nm(S.drv)} está dirigindo e não joga esta.</p>`;a='<h3>Quem achou?</h3>'+pick(psg)}
+  if(g.k==='provavel'){h=`<p>Quem é mais provável de</p><div class="d">${esc(c)}?</div>`;a='<h3>Quem foi o mais votado?</h3>'+pick(all)}
+  if(g.k==='mito'){h=`<div class="d">${esc(c[0])}</div>${g.step?`<h2>${c[1]==='V'?'É verdade!':'É mito!'}</h2><p>${esc(c[2])}</p>`:'<p>Todos respondem antes de revelar.</p>'}`;a=g.step?'<h3>Quem acertou?</h3>'+pick(all,'sel')+b('done',g.sel.length?'Confirmar':'Ninguém acertou','k big'):b('rev','Revelar','k big')}
+  if(g.k==='quem'){const o=g.step>4;h=`<ol>${c.slice(1,Math.min(5,g.step+1)+1).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${o?`<p>Eu sou</p><div class="d">${esc(c[0])}</div>`:''}`;a=(o?'':g.step<4?b('next','Próxima pista','k big'):'')+(o?'':b('show','Revelar a resposta',g.step<4?'':'k big'))+`<h3>${o?'Alguém tinha acertado?':`Quem acertou? Vale ${[25,20,15,10,5][g.step]} km`}</h3>`+pick(all)+(o?b('no','Ninguém acertou','big'):'')}
+  return`<div class="top">${b('undo','Desfazer','link',H.length?'':'disabled')}<span>${b('rules','Regras','link')}${b('quit','Sair','link')}</span></div>${g.msg?`<p class="toast" role="status">${esc(g.msg)}</p>`:''}<h2>${K[g.k]}</h2><section class="card">${h}</section>${'speechSynthesis'in window&&!run?b('say','Ouvir a carta'):''}${a}<div class="foot">${road()}${b('skip','Pular esta carta','link')}</div>`},
+end(){const g=S.g,m=Math.max(...g.km),w=S.names.filter((_,i)=>g.km[i]===m);return`<div class="top">${b('undo','Desfazer','link')}</div><div class="mid">${csvg(g.km.indexOf(m),'style="width:220px;max-width:70%"')}<h2 style="font-size:42px;margin-top:14px">${w.map(esc).join(' e ')} ${w.length>1?'chegaram juntos!':'chegou primeiro!'}</h2><p>${m} km de estrada</p></div>${road()}<div class="foot">${b('again','Mais uma viagem','k big')}${b('setup','Mudar jogadores ou cartas')}</div>`}
+};
+let lastV='';
+function render(){const f=document.activeElement?.id;app.innerHTML=V[S.v]();const k=S.v+(S.g?S.g.k+S.g.i:'');if(k!==lastV){scrollTo(0,0);lastV=k}else if(f)document.getElementById(f)?.focus({preventScroll:true});tick();save()}
+function tick(){const e=$('#sec');if(!e)return;if(!run){e.textContent='0';return}const s=Math.ceil(Math.max(0,end-Date.now())/1000);if(e.textContent!==String(s)){e.textContent=s;if(s<=3&&s>0)beep([[880,.08]])}if(!s){run=false;beep([[300,.25],[200,.5]]);e.style.fontSize='';e.insertAdjacentHTML('afterend','<p class="mid"><b>Tempo esgotado!</b></p>')}}
+setInterval(tick,100);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;if(A[t.dataset.a](t.dataset.i)!==1)render()});
+app.addEventListener('input',e=>{if(e.target.dataset.n!=null){S.names[e.target.dataset.n]=e.target.value;save()}});
+app.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset.n!=null){const n=$('#n'+(+t.dataset.n+1));n?n.focus():t.blur()}});
+const hot=window.claude?.hot;
+const boot=d=>{let s=d?.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&V[s.v]&&(s.v==='setup'||s.g)){S=s;if(S.g?.k==='rapido')S.g.step=0}if(d?.H)H=d.H;turma.aplicar(S,8);render()};
+hot?.snapshot?.(()=>({S,H}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Quem é mais provável?</title>
+<meta name="claude:search" content="Jogo de festa em português: o app mostra uma situação e a turma vota em quem é mais provável de fazer aquilo. Dá para apontar todos juntos ou votar em segredo, passando o celular. Aceita perguntas escritas pela turma e termina com a ficha engraçada de cada pessoa. Visual roxo e verde-limão com mãos apontando. Também: most likely to, eu nunca, jogo para amigos e família.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;800&display=swap">
+<style>
+:root{--bg:#5a2bd0;--dk:#33108a;--ink:#1d0756;--li:#c9ff52;--pk:#ff86b8}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{color-scheme:dark;margin:0;background:var(--bg);color:#fff;font:500 17px/1.42 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.d{font-family:"Bagel Fat One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:44px}h2{font-size:31px}h3{font-size:18px;font-weight:800;margin:0}p{margin:0}
+#app{max-width:540px;min-height:100%;margin:auto;padding:10px 16px 20px;display:flex;flex-direction:column;gap:14px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;border-radius:15px;min-height:48px;padding:8px 14px;background:var(--dk);cursor:pointer;font-weight:800;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active:enabled{transform:translateY(2px)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.k{background:var(--li);color:var(--ink)}.big{min-height:64px;width:100%;font-size:21px}
+.link{background:none;min-height:44px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-inline:-8px}
+.hero{background:var(--li);color:var(--ink);margin:-10px -16px 0;padding-top:24px;text-align:center;overflow:hidden}.hero h1{padding:0 16px}.hero svg{display:block;width:100%;height:auto}
+ul{list-style:none;margin:0;padding:0}
+.modes{display:grid;gap:8px}.modes button{text-align:left;padding:12px 14px}.modes small{display:block;font-weight:500;font-size:15px}
+[aria-pressed=true]{background:var(--li);color:var(--ink)}
+.names li{display:flex;gap:8px;margin-bottom:8px}input,textarea{width:100%;min-height:50px;border:0;border-radius:15px;background:#fff;color:var(--ink);padding:0 14px}textarea{padding:12px 14px;min-height:110px;resize:vertical;display:block}input::placeholder,textarea::placeholder{color:#6d5a9c}.names button{width:46px;flex:none;padding:0;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.seg{display:flex;gap:8px}.seg button{flex:1}
+.card{background:#fff;color:var(--ink);border-radius:24px;padding:24px 20px;display:grid;gap:8px;align-content:center;min-height:210px}.card .d{font-size:35px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pick button{min-height:66px;font-size:19px;display:flex;align-items:center;gap:10px;text-align:left;overflow-wrap:anywhere;padding:8px 10px}.f{width:42px;height:42px;flex:none}
+.foot{margin-top:auto;display:grid;gap:9px}
+.bars li{display:grid;grid-template-columns:42px 92px minmax(0,1fr) 24px;gap:9px;align-items:center;margin-bottom:9px}.bars b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bars i{display:block;height:26px;border-radius:8px;background:var(--pk);min-width:4px}.bars .t i{background:var(--li)}
+.mid{text-align:center}.mid .f{width:140px;height:140px}.mid .d{font-size:46px}.cnt{font-size:170px!important;line-height:1!important}
+.fic{background:var(--dk);border-radius:20px;padding:16px;display:grid;gap:8px}.fic header{display:flex;gap:12px;align-items:center}.fic .f{width:58px;height:58px}.fic li{padding:6px 0;border-top:1px solid #6c49c4}
+dialog{border:0;border-radius:20px;background:#fff;color:var(--ink);padding:20px;width:min(480px,calc(100vw - 32px));max-height:88vh;overflow:auto}dialog::backdrop{background:#1d0756cc}dialog button{color:#fff}dialog .k{color:var(--ink)}dialog h2,dialog p{margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style></head><body><main id="app"></main><dialog id="dlg"></dialog>
+<script src="../../turma.js"></script>
+<script src="perguntas.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const FC=['#ff86b8','#ffb52e','#4fd1ff','#c9ff52','#ff6d4d','#b79bff','#5fe3a1','#ffe9c9','#ff9d6b','#8fb4ff'];
+const face=(i,crown)=>`<circle cx="50" cy="56" r="40" fill="${FC[i%10]}"/><path fill="#1d0756" opacity=".16" d="M76 25a40 40 0 1 1-60 51c34 14 68-10 60-51z"/>${crown?'<path fill="#ffb52e" d="M24 27 20-4l17 13L50-10 63 9 80-4l-4 31c-16-7-36-7-52 0z"/>':''}<circle cx="37" cy="52" r="${i%3===1?7:5}" fill="#1d0756"/>${i%3===2?'<path stroke="#1d0756" stroke-width="5" stroke-linecap="round" d="M57 52h13"/>':`<circle cx="63" cy="52" r="${i%3===1?7:5}" fill="#1d0756"/>`}<path fill="#1d0756" d="M33 66h34c0 24-34 24-34 0z"/><path fill="#fff" d="M38 66h24v5H38z"/>`;
+const f=(i,c)=>`<svg class="f" viewBox="${c?'8 -12 84 110':'8 14 84 84'}" aria-hidden="true">${face(i,c)}</svg>`;
+// Braço com o dedo apontando para a direita
+const hand=(c,s,sl)=>`<path fill="${sl}" d="M-130-21h86v42h-86z"/><path fill="${c}" d="M-50-18h26c4-10 12-13 22-13h16c8 0 10 9 3 11l-10 3h47c13 0 13 16 0 16H28c8 2 8 13-1 14 5 3 4 12-4 13 2 5-2 9-8 9H-8c-14 0-18-8-24-16h-18z"/><path fill="none" stroke="${s}" stroke-width="3" stroke-linecap="round" d="M28 0H8M27 14H8M22 26H8"/>`;
+const KEY='provavel1';
+let S={v:'setup',mode:'apontar',names:['','','','',''],tm:Object.keys(TEMAS),n:15,own:'',used:[],g:null},H=[],tid;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mark=()=>{H.push(JSON.stringify(S));if(H.length>60)H.shift()};
+const nm=i=>esc(S.names[i]),seg=()=>S.mode==='segredo',join=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0];
+let ac;const beep=q=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let t=ac.currentTime+.01;for(const[h,d]of q){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}};
+const own=()=>[...new Set(S.own.split('\n').map(x=>x.trim().replace(/^quem é mais prov[áa]vel de\s+/i,'').replace(/[?.]+$/,'')).filter(Boolean))];
+const Q=()=>S.g.qs[S.g.i];
+function newGame(){
+  const mine=shuf(own()).slice(0,S.n),all=S.tm.flatMap(t=>TEMAS[t]);let fr=all.filter(x=>!S.used.includes(x)),need=S.n-mine.length;
+  if(fr.length<need){S.used=S.used.filter(x=>!all.includes(x));fr=all}
+  const bank=shuf(fr).slice(0,need);S.used.push(...bank);
+  S.g={qs:shuf([...mine,...bank]),i:0,log:[],know:S.names.map(()=>0),sel:[],votes:[],open:false};S.v='q';
+}
+function close1(w){const g=S.g;g.log.push({q:Q(),w});g.win=w;S.v='res';beep([[523,.12],[784,.12],[1047,.3]])}
+function adv(){const g=S.g;Object.assign(g,{sel:[],votes:[],open:false});if(++g.i>=g.qs.length){g.i=g.qs.length-1;g.fim=true;S.v='end'}else S.v='q'}
+const A={
+  mode(x){S.mode=x},n(x){S.n=+x},tema(i){const t=Object.keys(TEMAS)[i];if(S.tm.includes(t)){if(S.tm.length>1)S.tm=S.tm.filter(x=>x!==t)}else S.tm.push(t)},
+  add(){S.names.push('');render();$('#n'+(S.names.length-1)).focus();return 1},del(i){S.names.splice(+i,1)},
+  start(){const n=S.names.map(x=>x.trim()).filter(Boolean);if(n.length<3)return info('Faltam jogadores','<p>Escreva o nome de pelo menos três pessoas.</p>');mark();S.names=n;turma.guardar(n);newGame()},
+  count(){let n=3;const go=()=>{app.innerHTML=`<div class="mid" style="margin:auto" role="status"><div class="d ${n?'cnt':''}">${n||'Apontem!'}</div></div>`;beep(n?[[520,.12]]:[[880,.4]]);if(n--)tid=setTimeout(go,750);else tid=setTimeout(()=>{S.v='mark';render()},1300)};go();return 1},
+  sel(i){i=+i;const s=S.g.sel;S.g.sel=s.includes(i)?s.filter(x=>x!==i):[...s,i]},ok(){mark();close1([...S.g.sel].sort((a,b)=>a-b))},
+  pass(){S.v='vote'},open(){S.g.open=true},
+  vote(i){mark();const g=S.g;g.votes.push(+i);g.open=false;if(g.votes.length===S.names.length){
+    // Segredo: desfazer não pode mostrar votos dos outros
+    H=[];const c=S.names.map((_,x)=>g.votes.filter(v=>v===x).length),m=Math.max(...c),w=c.flatMap((x,j)=>x===m?[j]:[]);g.votes.forEach((v,p)=>{if(w.includes(v))g.know[p]++});close1(w)}},
+  next(){mark();adv()},skip(){mark();adv()},fim(){mark();S.v='end'},
+  undo(){if(H.length)S=JSON.parse(H.pop())},again(){H=[];newGame()},setup(){H=[];S.v='setup';S.g=null},
+  quit(){dlg.innerHTML=`<h2>Parar por aqui?</h2><p>Vocês podem ver as fichas com o que já foi votado ou voltar ao início.</p><div class="two"><button data-a="bye">Ir ao início</button><button class="k" data-a="fichas">Ver as fichas</button></div><p></p><button class="big" data-a="close">Continuar jogando</button>`;dlg.showModal();return 1},
+  bye(){dlg.close();A.setup()},fichas(){dlg.close();if(S.g.log.length)A.fim();else A.setup()},close(){dlg.close();return 1},
+  copy(){const t='Quem é mais provável?\n\n'+S.names.map((n,i)=>{const l=S.g.log.filter(x=>x.w.includes(i));return l.length?`${n} é mais provável de:\n${l.map(x=>'- '+x.q).join('\n')}`:`${n}: ninguém desconfia de nada`}).join('\n\n');const p=navigator.clipboard?.writeText(t);(p||Promise.reject()).then(()=>{$('#b-copy').textContent='Copiado!'},()=>info('Não deu para copiar','<p>O celular não liberou a cópia. Tirem um print das fichas.</p>'));return 1},
+  rules(){return info('Como jogar',`<p><b>Apontar:</b> alguém lê a frase. No “3, 2, 1”, todos apontam ao mesmo tempo para uma pessoa. Marque no app quem recebeu mais dedos. Se empatar, marque todos os empatados.</p><p><b>Voto secreto:</b> o celular passa de mão em mão e cada um vota escondido. Quem votou com a maioria ganha 1 ponto de “conhece a turma”.</p><p>Vale votar em si mesmo. No fim, cada pessoa recebe a sua ficha, com tudo o que a turma acha dela.</p><p>É para rir junto: se alguém não gostar de uma frase, pulem.</p>`)}
+};
+const info=(t,h)=>{dlg.innerHTML=`<h2>${t}</h2>${h}<button class="k big" data-a="close">Fechar</button>`;dlg.showModal();dlg.scrollTop=0;return 1};
+const b=(a,t,c='',x='')=>`<button id="b-${a}" data-a="${a}" class="${c}" ${x}>${t}</button>`;
+const tog=(a,k,t,on)=>`<button data-a="${a}" data-i="${k}" aria-pressed="${on}">${t}</button>`;
+const head=()=>`<div class="top">${b('undo','Desfazer','link',H.length?'':'disabled')}<span>${S.g.i+1} de ${S.g.qs.length}</span><span>${b('rules','Regras','link')}${b('quit','Parar','link')}</span></div>`;
+const card=()=>`<section class="card"><p>Quem é mais provável de</p><div class="d">${esc(Q())}?</div></section>`;
+const pick=(a,on)=>`<div class="pick">${S.names.map((n,i)=>`<button data-a="${a}" data-i="${i}" ${on?`aria-pressed="${on.includes(i)}"`:''}>${f(i)}<span>${esc(n)}</span></button>`).join('')}</div>`;
+const V={
+setup:()=>`<div class="hero"><h1>Quem é mais provável?</h1><svg viewBox="0 0 400 220" aria-hidden="true"><path fill="#a6e02b" d="M200 125 0 20v60zM200 125 0 170v50h40zM200 125 400 20v60zM200 125 400 170v50h-40zM200 125 120 0h60zM200 125 220 0h60z"/><g transform="translate(143 72) scale(1.150)">${face(0,true)}</g><g transform="translate(76 70) rotate(16)">${hand('#8a5230','#5c3118','#5a2bd0')}</g><g transform="translate(82 180) rotate(-14)">${hand('#f3c19c','#c98a5f','#ff6d4d')}</g><g transform="translate(324 70) scale(-1 1) rotate(16)">${hand('#d99a6c','#a36a40','#1d9bd1')}</g><g transform="translate(318 180) scale(-1 1) rotate(-14)">${hand('#5f3a24','#3a2010','#ffb52e')}</g></svg></div>
+<h3>Como vocês querem votar?</h3><div class="modes">${tog('mode','apontar','Todos apontam<small>Contagem até três e todo mundo aponta junto. Rápido e barulhento.</small>',!seg())}${tog('mode','segredo','Voto secreto<small>O celular passa de mão em mão. Mostra quantos votos cada um levou.</small>',seg())}</div>
+<h3>Quem vai jogar?</h3><ul class="names">${S.names.map((n,i)=>`<li>${f(i)}<input type="text" id="n${i}" data-n="${i}" value="${esc(n)}" placeholder="Jogador ${i+1}" aria-label="Nome do jogador ${i+1}" maxlength="14" autocomplete="off">${S.names.length>3?`<button data-a="del" data-i="${i}" aria-label="Remover jogador ${i+1}">×</button>`:''}</li>`).join('')}</ul>${S.names.length<10?b('add','Adicionar jogador'):''}
+${b('start','Começar','k big')}
+<h3>Temas</h3><div class="chips">${Object.keys(TEMAS).map((t,i)=>tog('tema',i,t,S.tm.includes(t))).join('')}</div>
+<h3>Quantas perguntas</h3><div class="seg">${[10,15,25].map(n=>tog('n',n,n,S.n===n)).join('')}</div>
+<label for="own"><h3>Perguntas da turma</h3><p>Uma por linha. Elas sempre entram na partida.</p></label><textarea id="own" maxlength="3000" placeholder="esquecer o carregador na viagem&#10;contar a piada do papagaio de novo">${esc(S.own)}</textarea>${b('rules','Como jogar','link')}`,
+q:()=>`${head()}${card()}<div class="foot">${seg()?`<p class="mid">Leiam em voz alta. Depois, o celular passa por todos.</p>${b('pass','Começar a votação','k big')}`:`<p class="mid">Pensem em alguém. Vale apontar para si mesmo!</p>${b('count','3, 2, 1, apontem!','k big')}`}${b('skip','Pular esta pergunta','link')}</div>`,
+mark:()=>`${head()}<h2>Quem recebeu mais dedos?</h2><p>${esc(Q())}</p>${pick('sel',S.g.sel)}<p>Empatou? Marque todos os empatados.</p><div class="foot">${b('ok','Confirmar','k big',S.g.sel.length?'':'disabled')}</div>`,
+vote(){const g=S.g,p=g.votes.length;return g.open?`<h2>${nm(p)}, em quem você vota?</h2><p>Quem é mais provável de ${esc(Q())}?</p>${pick('vote')}`:`<div class="mid" style="margin:auto;display:grid;gap:14px;justify-items:center">${f(p)}<p>Passe o celular para</p><div class="d">${nm(p)}</div><p>Voto ${p+1} de ${S.names.length}. Os outros não olham!</p></div><div class="foot">${b('open',`Sou ${nm(p)}, votar`,'k big')}</div>`},
+res(){const g=S.g,w=g.win,s=g.votes.length>0;return`${head()}<div class="mid">${w.slice(0,2).map(i=>f(i,true)).join('')}<div class="d">${join(w.map(nm))}</div><p style="margin-top:8px">${w.length>1?'são os mais prováveis':'é a pessoa mais provável'} de ${esc(Q())}</p></div>${s?`<ul class="bars">${S.names.map((n,i)=>[n,i,g.votes.filter(v=>v===i).length]).sort((x,y)=>y[2]-x[2]).map(([n,i,c])=>`<li class="${w.includes(i)?'t':''}">${f(i)}<b>${esc(n)}</b><span><i style="width:${c/g.votes.length*100}%"></i></span><b>${c}</b></li>`).join('')}</ul>`:'<p class="mid">Direito de defesa: 15 segundos para se explicar!</p>'}<div class="foot">${b('next',g.i+1>=g.qs.length?'Ver as fichas':'Próxima pergunta','k big')}</div>`},
+end(){const g=S.g,c=S.names.map((_,i)=>g.log.filter(x=>x.w.includes(i))),m=Math.max(...c.map(x=>x.length)),w=c.flatMap((x,i)=>m&&x.length===m?[i]:[]),k=Math.max(...g.know),kw=g.know.flatMap((x,i)=>k&&x===k?[i]:[]);
+return`<div class="top">${b('undo','Desfazer','link',H.length?'':'disabled')}<span style="padding-right:8px">Fim de jogo</span></div>${w.length?`<div class="mid">${w.slice(0,2).map(i=>f(i,true)).join('')}<p>${w.length>1?'Capazes de tudo':'Capaz de tudo'}</p><div class="d">${join(w.map(nm))}</div></div>`:'<h2>Ninguém foi votado</h2>'}${kw.length?`<p class="mid">Quem mais conhece a turma: <b>${join(kw.map(nm))}</b>, com ${k} ${k===1?'ponto':'pontos'}.</p>`:''}
+<h2>A ficha de cada um</h2>${S.names.map((n,i)=>`<section class="fic"><header>${f(i)}<h2>${esc(n)}</h2></header>${c[i].length?`<p>Mais provável de:</p><ul>${c[i].map(x=>`<li>${esc(x.q)}</li>`).join('')}</ul>`:'<p>Ninguém desconfia de nada. Suspeito.</p>'}</section>`).join('')}<div class="foot">${b('again','Jogar de novo','k big')}${b('copy','Copiar as fichas para o grupo')}${b('setup','Mudar jogadores ou temas')}</div>`}
+};
+let lastV='';
+function render(){const x=document.activeElement?.id;app.innerHTML=V[S.v]();const k=S.v+(S.g?S.g.i+'-'+S.g.votes.length+S.g.open:'');if(k!==lastV){scrollTo(0,0);lastV=k}else if(x)document.getElementById(x)?.focus({preventScroll:true});save()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;if(A[t.dataset.a](t.dataset.i)!==1)render()});
+app.addEventListener('input',e=>{const t=e.target;if(t.dataset.n!=null)S.names[t.dataset.n]=t.value;if(t.id==='own')S.own=t.value;save()});
+app.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset.n!=null){const n=$('#n'+(+t.dataset.n+1));n?n.focus():t.blur()}});
+const hot=window.claude?.hot;
+const boot=d=>{let s=d?.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&V[s.v]&&(s.v==='setup'||s.g)){S=s;S.tm=S.tm.filter(t=>TEMAS[t]);if(!S.tm.length)S.tm=Object.keys(TEMAS);if(S.g)S.g.open=false}if(d?.H)H=d.H;turma.aplicar(S,10);render()};
+hot?.snapshot?.(()=>({S,H}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>

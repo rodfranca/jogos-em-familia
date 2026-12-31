@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Jogos em família</title>
+<meta name="claude:search" content="Coleção de 22 jogos de festa em português para jogar em grupo com um só celular, com menu de capas ilustradas: telefone sem fio desenhado, aventura de heróis com ficha de RPG e QR Code, quiz, mímica, bingo, stop, desenho, forca, senha, quem é mais provável, amigo ladrão, amigo chocolate e outros. Os nomes da turma valem para todos os jogos. Também: party games, jogos para família e amigos.">
+<meta name="description" content="22 jogos para jogar com a família e os amigos, em um celular só ou com cada um no seu.">
+<meta property="og:title" content="Jogos em família"><meta property="og:description" content="Escolha uma capa e chame a turma.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://rodfranca.github.io/jogos-em-familia/"><meta property="og:image" content="https://rodfranca.github.io/jogos-em-familia/previa.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#101020">
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="arte.js"></script><script src="capas.js"></script><script src="turma.js"></script>
+<script>document.write('<link rel="stylesheet" href="'+FONTES.replace(/&/g,'&amp;')+'">')</script>
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{color-scheme:dark;margin:0;background:#101020;color:#fff;font:500 16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2{font-family:Poppins,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0}h1{font-size:clamp(34px,9vw,50px)}h2{font-size:25px}p{margin:0}
+#menu{max-width:1240px;margin:auto;padding:24px max(16px,3vw) 40px}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+button,input{font:inherit;color:inherit}button{border:0;border-radius:14px;min-height:48px;padding:8px 16px;background:#202038;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
+.y{background:#ffb703;color:#101020}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+nav{display:flex;gap:8px;overflow-x:auto;margin:20px -16px 18px;padding:4px 16px;scrollbar-width:none}nav button{flex:none;border-radius:24px}nav [aria-pressed=true]{background:#7357ff}
+#grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:22px 14px}
+#grade a{color:inherit;text-decoration:none;display:block;border-radius:18px}
+.capa{display:block;width:100%;height:auto;border-radius:18px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#grade .capa{transition:transform .18s}#grade a:hover .capa{transform:translateY(-6px)}}
+#grade b{display:block;margin-top:9px;font:700 16px/1.25 Poppins,sans-serif}#grade small{display:block;font-size:14px;line-height:1.35;color:#c5c5dc;margin-top:2px}
+#jogo{position:fixed;inset:0;background:#101020;display:flex;flex-direction:column}[hidden]{display:none!important}
+#barra{display:flex;align-items:center;gap:10px;padding:4px 8px;background:#101020}#barra button{min-height:44px;padding:4px 14px}#barra b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Poppins,sans-serif}
+iframe{flex:1;border:0;width:100%;display:block;background:#101020}
+dialog{border:0;border-radius:20px;background:#202038;color:#fff;padding:20px;width:min(460px,calc(100vw - 32px));max-height:88vh;overflow:auto}dialog::backdrop{background:#000a}
+dialog ul{list-style:none;margin:14px 0;padding:0}dialog li{display:flex;gap:8px;margin-bottom:8px}dialog input{flex:1;width:100%;min-height:48px;border:0;border-radius:14px;background:#fff;color:#101020;padding:0 14px}dialog input::placeholder{color:#666680}dialog li button{background:#34345a;width:48px;padding:0;font-size:20px}dialog .acts{justify-content:space-between}dialog .acts button:first-child{background:#34345a}
+</style></head><body>
+<main id="menu"><header><div><h1>Jogos em família</h1><p id="quem"></p></div><div class="acts"><button id="turma">Nomes da turma</button><button id="sorte" class="y">Sortear um jogo</button></div></header><nav id="cats" aria-label="Categorias"></nav><div id="grade"></div></main>
+<section id="jogo" hidden><div id="barra"><button id="voltar">‹ Jogos</button><b id="nome"></b></div></section>
+<dialog id="dlg" aria-label="Nomes da turma"></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+window.TURMA=turma.ler();let cat='todos',nomes=[],volta=0;
+const lista=()=>JOGOS.filter(j=>cat==='todos'||j.cat===cat);
+function menu(){
+  const t=turma.ler();$('#quem').textContent=t.length?'Hoje: '+t.join(', '):'Escolha uma capa e comece. Um celular basta, e alguns jogos aceitam um por pessoa.';
+  $('#cats').innerHTML=Object.entries(CATS).map(([k,n])=>`<button data-c="${k}" aria-pressed="${cat===k}">${n}</button>`).join('');
+  $('#grade').innerHTML=lista().map(j=>`<a href="#${j.id}">${capa(j)}<b>${j.nome}</b><small>${j.desc}</small></a>`).join('');
+}
+function rota(){
+  const sala=/^#(sala|rabisco)-/.exec(location.hash),j=JOGOS.find(x=>sala?x.id===(sala[1]==='sala'?'herois':'rabisco'):'#'+x.id===location.hash),v=$('#jogo');v.querySelector('iframe')?.remove();
+  if(!j){const era=!v.hidden;v.hidden=true;$('#menu').hidden=false;if(era){menu();scrollTo(0,volta)}return}
+  if(v.hidden)volta=scrollY;$('#menu').hidden=true;v.hidden=false;$('#nome').textContent=j.nome;
+  const f=document.createElement('iframe');f.title=j.nome;f.allow='autoplay; clipboard-write; fullscreen';f.src=sala?j.url+location.hash:j.url||'novos/index.html#'+j.id;v.append(f);
+}
+function editar(){dlg().innerHTML=`<h2>Nomes da turma</h2><p>Valem para todos os jogos, na ordem em que estão sentados.</p><ul>${nomes.map((n,i)=>`<li><input id="t${i}" data-i="${i}" value="${esc(n)}" placeholder="Pessoa ${i+1}" aria-label="Nome da pessoa ${i+1}" maxlength="14" autocomplete="off"><button data-x="${i}" aria-label="Remover pessoa ${i+1}">×</button></li>`).join('')}</ul><div class="acts"><button id="mais" ${nomes.length>11?'disabled':''}>Adicionar</button><button id="ok" class="y">Salvar</button></div>`}
+const dlg=()=>$('#dlg');
+addEventListener('hashchange',rota);
+$('#voltar').onclick=()=>{location.hash='';rota()};
+$('#sorte').onclick=()=>{const l=lista();location.hash=l[Math.floor(Math.random()*l.length)].id};
+$('#cats').onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;menu();$(`[data-c=${c}]`).focus()}};
+$('#turma').onclick=()=>{nomes=turma.ler();while(nomes.length<5)nomes.push('');editar();dlg().showModal()};
+dlg().addEventListener('input',e=>{nomes[e.target.dataset.i]=e.target.value});
+dlg().addEventListener('click',e=>{const t=e.target;if(t.dataset.x!=null){nomes.splice(+t.dataset.x,1);editar()}else if(t.id==='mais'){nomes.push('');editar();$('#t'+(nomes.length-1)).focus()}else if(t.id==='ok'){turma.gravar(nomes.map(x=>x.trim()).filter(Boolean));dlg().close();menu()}});
+dlg().addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.i!=null){e.preventDefault();($('#t'+(+e.target.dataset.i+1))||$('#ok')).focus()}});
+menu();rota();
+}
+</script></body></html>
